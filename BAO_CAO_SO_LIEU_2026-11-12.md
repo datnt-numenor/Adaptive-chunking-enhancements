@@ -1,6 +1,6 @@
 # Báo cáo số liệu bổ sung: SDP-B tối ưu (`sw0_rc1`) và phân tích dư địa Table 3
 
-Ngày 12/11/2026. Bổ sung cho `BAO_CAO_SO_LIEU_2026-11-10.md` (file đó giữ nguyên). Mọi số liệu có nhãn **[Paper]**,
+Ngày 12/11/2026. Bổ sung cho `BAO_CAO_SO_LIEU_2026-11-10.md`. Mọi số liệu có nhãn **[Paper]**,
 **[Code/Artifact]** (kèm đường dẫn) hoặc **[Suy luận]**. Thống kê: đơn vị là tài liệu, Wilcoxon (Pratt), CI bootstrap
 10.000 lần theo tài liệu, seed 2026.
 
@@ -17,7 +17,7 @@ Ngày 12/11/2026. Bổ sung cho `BAO_CAO_SO_LIEU_2026-11-10.md` (file đó giữ
    cao hơn ở 128/129 tài liệu, p = 6,7e-23.
 6. **Retrieval (mục 11c, bản chạy thử cục bộ trên CLAIR):** `sw0_rc1` có recall@10 **thấp hơn** Adaptive
    (0,812 so với 0,907; Δ −0,095 [−0,182; −0,013], Holm p = 0,58). Điểm Table 3 cao nhất không đi cùng retrieval tốt nhất.
-   Chưa chạy Table 5 cho cấu hình mới; mục 6 cho thấy chưa có bằng chứng Table 5 tăng theo Table 3.
+   Cấu hình `sw0_rc1` chưa được đánh giá ở Table 5 (mục 6).
 
 ## 1. Cấu hình `sw0_rc1`
 
@@ -141,16 +141,15 @@ dự đoán gần bằng `sw0_rc1`, nhưng **chưa có điểm thật**.
 
 ## 6. Table 5 và retrieval: điểm Table 3 có dự báo được không
 
-[Code/Artifact] `runs\headroom_analysis_v1\report.txt`, `retrieval_miss_overlap.txt`. Dùng kết quả retrieval và Table 5 đã có
-của Adaptive, SDP-A, SDP-B (báo cáo 10/11); **chưa chạy retrieval hay Table 5 cho `sw0_rc1`**.
+[Code/Artifact] Xem [phân tích theo câu hỏi](runs/headroom_analysis_v1/report.txt) và `retrieval_miss_overlap.txt`.
+Kết quả Table 5 cho 438 câu hỏi trên `clair_ext` được trình bày trong
+[báo cáo ngày 24/11](BAO_CAO_SO_LIEU_TABLE5_2026-11-24.md). Phép đánh giá này không gồm `sw0_rc1`.
 
-- Trên `clair_ext`, Adaptive đạt 76,4 điểm Correctness (độ phủ) và 87,8 nếu chỉ tính câu có trả lời. Trong 57 câu từ chối,
-  47 câu có recall@10 = 0.
-- Khi recall@10 = 1, Correctness của câu có trả lời là 88–91 ở mọi chunker, cả hai bộ.
+- Trên `clair_ext`, 47 trong số 57 câu Adaptive từ chối trả lời có recall@10 = 0.
 - Trên `clair_ext`, 345/438 câu có recall@10 giống nhau ở cả 5 chunker; 29 câu trượt ở mọi chunker.
 - Tương quan theo tài liệu giữa ΔICC và Δrecall@10 (so với Adaptive): ρ từ −0,13 đến +0,09, không có ý nghĩa ở cả hai bộ.
   ΔDCC: ρ = +0,23 đến +0,43 trên CLAIR, −0,07 đến −0,02 trên `clair_ext`.
-- [Suy luận] Chưa có bằng chứng mức tăng Table 3 chuyển thành retrieval hay câu trả lời tốt hơn.
+- [Suy luận] Chưa thể dùng điểm Table 3 để dự đoán chất lượng câu trả lời của `sw0_rc1` khi chưa đánh giá trực tiếp cấu hình này ở Table 5.
 
 ## 7. Khả năng tái lập
 
