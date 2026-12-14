@@ -83,14 +83,14 @@ refusals by recall@10 of the same question and system:
 
 === C. Table 5 - clair_ext_gateway ===
 system                          n     cov  ans-only  refuse   cov if no refusal    gap
-adaptive                      438    76.4      87.8      57                87.8   11.4
+adaptive                      438    67.7      77.8      57                77.8   10.1
 sdp_a_t600                    438    77.2      87.9      53                87.9   10.6
 sdp_b                         438    76.8      87.4      53                87.4   10.6
 raw__langch_recurs_default    438    76.9      87.4      53                87.4   10.6
-per-question oracle over 4 systems (best system chosen per question, NOT attainable): 84.8
+per-question oracle over 4 systems (best system chosen per question, NOT attainable): 84.3
 questions refused by ALL systems: 27/438;  by at least one: 91;  by none: 347
 refusals by recall@10 of the same question and system:
-   adaptive                   recall=0: 47/58 refused | 0<recall<1: 5/13 | recall=1: 5/367 refused, answered-only correctness 88.3
+   adaptive                   recall=0: 47/58 refused | 0<recall<1: 5/13 | recall=1: 5/367 refused, answered-only correctness 78.2
    sdp_a_t600                 recall=0: 44/58 refused | 0<recall<1: 2/13 | recall=1: 7/367 refused, answered-only correctness 88.4
    sdp_b                      recall=0: 44/63 refused | 0<recall<1: 1/11 | recall=1: 8/364 refused, answered-only correctness 88.0
    raw__langch_recurs_default recall=0: 44/61 refused | 0<recall<1: 3/15 | recall=1: 6/362 refused, answered-only correctness 87.8

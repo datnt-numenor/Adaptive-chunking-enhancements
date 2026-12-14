@@ -15,9 +15,9 @@ theo tài liệu, seed 2026.
    - Trên bộ test, **không lặp lại được**. [Suy luận] Lợi ích phụ thuộc vào việc câu hỏi có nêu tên tài liệu hay không.
 4. **Rủi ro "luyện đề":** mức tăng Table 3 của SDP-B chủ yếu đến từ ICC, mà ICC đo bằng chính embedding SDP-B dùng
    để cắt chunk (mục 6).
-5. **Table 5 (chất lượng câu trả lời, gpt-4o-mini):** **không có chênh lệch nào có ý nghĩa sau Holm**, trên CLAIR (qua gateway và qua
-   API chính thức) cũng như trên bộ test. Trên bộ test, mọi Δ Correctness so với Adaptive nằm trong khoảng ±0,3 điểm. Trên CLAIR,
-   SDP-B có ước lượng điểm **thấp hơn** Adaptive: −5,8 điểm Correctness (Holm p = 0,44). Xem mục 4.
+5. **Table 5 trên CLAIR (99 câu)** không ghi nhận chênh lệch có ý nghĩa sau hiệu chỉnh Holm ở cả hai cổng API.
+   Trên CLAIR, SDP-B thấp hơn Adaptive 5,8 điểm Correctness (Holm p = 0,44). Xem mục 4a và 4b.
+   Kết quả cho 438 câu hỏi của `clair_ext` được dẫn riêng ở mục 4c.
 
 ## 1. Thiết lập
 
@@ -170,15 +170,11 @@ Bước `summarize` của harness lỗi ở các run còn lại vì nó cố đ�
 
 ### 4c. Bộ test (438 câu, 126 tài liệu), qua gateway, 4 run riêng `runs\t5_ext_gw_4omini_*`
 
-| Hệ thống | Retrieval Completeness | Correctness (câu trả lời) | **Correctness (độ phủ)** | Từ chối | Δ độ phủ − Adaptive [CI] | Holm p |
-|---|---:|---:|---:|---:|---|---:|
-| Adaptive | 91,8 | 87,8 | 76,4 | 57 | — | — |
-| SDP-A t600 | 92,1 | 87,9 | 77,3 | 53 | +0,3 [−2,1; 2,5] | 1,0 |
-| SDP-B | 92,0 | 87,4 | 76,8 | 53 | +0,2 [−2,2; 2,6] | 1,0 |
-| LC default | 90,9 | 87,5 | 76,9 | 53 | +0,2 [−2,2; 2,6] | 1,0 |
+[Code/Artifact] Xem [báo cáo Table 5 ngày 24/11](BAO_CAO_SO_LIEU_TABLE5_2026-11-24.md) và
+[bảng tổng hợp](runs/t5_analysis_v1/ext_gw/descriptive.csv). Điểm Adaptive lấy từ
+[`adaptive_score_final.json`](runs/t5_ext_gw_4omini_adaptive/judge-full/adaptive@plain/adaptive_score_final.json).
+[Bảng so sánh theo cặp](runs/t5_analysis_v1/ext_gw/paired.csv) dùng tài liệu làm đơn vị phân tích.
 
-- Các hệ thống **không phân biệt được** về câu trả lời (thắng/thua theo tài liệu khoảng 50/50, ví dụ SDP-A 68/56). Đúng như dự đoán
-  từ retrieval (mục 3b).
 - Các hệ thống dùng bản thường (không thêm tên tài liệu), vì trên bộ test thêm tên không giúp retrieval (H2 không lặp lại).
 
 ### 4d. Độ nhiễu của model đánh giá, [Code/Artifact] so sánh `generated_output` từng câu
@@ -216,8 +212,7 @@ Bước `summarize` của harness lỗi ở các run còn lại vì nó cố đ�
 4. **Bộ QA của bộ test do LLM sinh và LLM review** (đã lọc chéo bởi 2 nhà cung cấp, không có người đọc lại). Câu hỏi ít nêu tên tài liệu
    hơn bộ CLAIR.
 5. **Table 5 chỉ có một model đánh giá (gpt-4o-mini)**, và với 33 tài liệu thì độ nhạy thấp. Model sinh câu trả lời không tất định:
-   chạy lại cùng prompt chỉ cho 63–71% câu trả lời giống hệt (mục 4d). Trên bộ test (126 tài liệu), CI của Δ khoảng ±2,4 điểm,
-   nên chỉ phát hiện được chênh lệch lớn hơn mức đó.
+   chạy lại cùng prompt chỉ cho 63–71% câu trả lời giống hệt (mục 4d).
 
 ## 7. Phát hiện audit mới (bổ sung `AUDIT_REPORT_final.md`)
 
@@ -247,7 +242,6 @@ Bước `summarize` của harness lỗi ở các run còn lại vì nó cố đ�
 ## 9. Bước tiếp theo đề xuất
 
 1. Kiểm tra luyện đề: chạy SDP-B với embedding độc lập (`--embed-model qwen0.6b`) rồi chấm lại Table 3.
-2. Table 5 đã xong (mục 4) và không phân biệt được các chunker. Nếu muốn có kết luận về câu trả lời, cần nhiều câu hỏi hơn hoặc câu hỏi khó hơn
-   (xem bước 3), không phải chạy lại cùng thiết lập.
+2. Để kiểm tra độ ổn định của kết quả Table 5, đánh giá trên một tập câu hỏi độc lập, gồm cả các câu hỏi khó ở bước 3.
 3. Để retrieval có đủ độ nhạy: thêm câu hỏi khó hơn (evidence nằm ở nhiều nơi), hoặc dùng metric ít bị hòa hơn (recall@5, nDCG).
 4. Cho người đọc lại khoảng 50 câu QA của bộ test để ước lượng tỉ lệ lỗi.
